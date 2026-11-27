@@ -1,4 +1,3 @@
-# leetcode-and-programming-practice
 # 🐍 Daily Python Practice
 A collection of my daily Python coding exercises, warm-ups, and problem-solving practice. Built and maintained directly in the browser using GitHub.
 
