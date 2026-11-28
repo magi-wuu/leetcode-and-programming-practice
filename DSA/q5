@@ -1,0 +1,71 @@
+'''
+Q5. Volunteer Skills Matching
+Difficulty: Medium–Hard
+Concepts: Multiple classes, objects within dictionaries, sets, custom sorting
+'''
+class Volunteer:
+    def __init__(self, name, skills):
+        self.name = name
+        self.skills = set(map(str.lower, skills))
+
+    def match_score(self, required_skills):
+        score = 0
+        required_skills = set(map(str.lower, required_skills))
+
+        for skill in required_skills:
+            if skill in self.skills:
+                score += 1
+
+        return score
+
+
+class VolunteerDirectory:
+    def __init__(self):
+        self.dct = {}
+
+    def add_volunteer(self, name, skills):
+        self.dct[name] = Volunteer(name, skills)
+
+    def find_candidates(self, required_skills, minimum_score):
+        result = []
+
+        for name, obj in self.dct.items():
+            score = obj.match_score(required_skills)
+
+            if score >= minimum_score:
+                result.append((name, score))
+
+        return (sorted(result, key=lambda x: (-x[1], x[0])))
+
+directory = VolunteerDirectory()
+
+directory.add_volunteer("Maya", ["Python", "React", "Git"])
+directory.add_volunteer("Leo", ["Python", "Docker"])
+directory.add_volunteer("Sam", ["React", "Git"])
+directory.add_volunteer("Anna", ["Java"])
+
+assert directory.find_candidates(["Python", "Git"], 1) == [
+    ("Maya", 2),
+    ("Leo", 1),
+    ("Sam", 1)
+]
+
+assert directory.find_candidates(["Python", "Git"], 2) == [
+    ("Maya", 2)
+]
+
+assert directory.find_candidates(["Rust"], 1) == []
+
+# Case-insensitive matching and duplicate skills
+assert directory.find_candidates(["PYTHON", "python"], 1) == [
+    ("Leo", 1),
+    ("Maya", 1)
+]
+
+# Replacing an existing volunteer
+directory.add_volunteer("Anna", ["Python", "Git"])
+
+assert directory.find_candidates(["Python", "Git"], 2) == [
+    ("Anna", 2),
+    ("Maya", 2)
+]
